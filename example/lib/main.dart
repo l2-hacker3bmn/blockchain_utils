@@ -95,14 +95,14 @@ import 'package:flutter/foundation.dart';
 
 import 'test/address/near/near_test.dart';
 
-typedef TestMethod = void Function();
-
 /// for test in different ENV
 /// The package is created in Pure Dart and this test contains thousands of tests,
 /// it may take a long time (5-10) minutes.
 void main() {
   _testAll();
 }
+
+typedef TestMethod = void Function();
 
 /// its very slow in web debugging
 /// if you want to test this method on the web  should remove the condition
@@ -185,7 +185,7 @@ void _testAll() async {
   _test("cbor test", cborTest);
 
   _web();
-  print("test done");
+  // print("test done");
 }
 
 void _encodeDecodeAddrTest() {
