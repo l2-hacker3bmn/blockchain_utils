@@ -63,7 +63,7 @@ class SolanaSigner {
   ///
   /// returns An SolanaVerifier instance based on the available signing key type.
   SolanaVerifier toVerifyKey() {
-    final keyBytes = _signingKey.publicKey().publicKey();
+    final keyBytes = _signingKey.publicKey.toBytes();
     return SolanaVerifier.fromKeyBytes(keyBytes);
   }
 }
@@ -96,18 +96,13 @@ class SolanaVerifier {
     return _eddsaPublicKey!.verify(digest, signature, () => SHA512());
   }
 
-  /// Verifies the signature for the provided digest using the available key and hashing option.
+  /// Verifies the signature for the provided digest using the available key.
   ///
   /// This method verifies the signature of the provided digest using either EDDSA algorithms,
-  /// based on the availability of the corresponding verification key. If [hashMessage] is true, the digest
-  /// is hashed before verification.
   ///
   /// [digest] The digest to be verified.
   /// [signature] The signature to be verified.
-  /// [hashMessage] Whether to hash the message before verification, defaults to true.
-  /// returns True if the signature is verified, false otherwise.
-  bool verify(List<int> digest, List<int> signature,
-      {bool hashMessage = true}) {
+  bool verify(List<int> digest, List<int> signature) {
     return _verifyEddsa(digest, signature);
   }
 }
